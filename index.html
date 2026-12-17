@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Goals — Buddy &amp; Study</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header class="mobile-topbar">
+      <div class="mobile-topbar__left">
+        <button
+          type="button"
+          class="mobile-topbar__menu-btn"
+          id="mobileMenuBtn"
+          aria-label="Open navigation menu"
+          aria-controls="appSidebar"
+          aria-expanded="false"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+        <a href="index.html" class="mobile-topbar__brand">
+          <span class="mobile-topbar__logo-frame">
+            <img src="Logo.png" alt="Buddy and Study" class="mobile-topbar__logo">
+          </span>
+          <span class="mobile-topbar__title mobile-topbar__title--brand">Buddy &amp; Study</span>
+        </a>
+      </div>
+      <a href="add-session.html" class="btn btn-bronze btn-sm">+ Add Session</a>
+    </header>
+
+    <aside class="sidebar" id="appSidebar" aria-label="Primary Navigation">
+      <div class="sidebar__header">
+        <button
+          type="button"
+          class="sidebar__close"
+          id="sidebarCloseBtn"
+          aria-label="Close navigation menu"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+        <div class="logo-frame-wrap">
+          <div class="logo-frame">
+            <div class="logo-frame__ring">
+              <div class="logo-frame__inner">
+                <img src="Logo.png" alt="Buddy and Study Logo" class="sidebar__logo">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="sidebar__brand">Buddy &amp; Study</div>
+        <span class="sidebar__tagline">Student Study Planner</span>
+      </div>
+
+      <nav class="sidebar__nav">
+        <a href="index.html" class="nav-link is-active" aria-current="page">
+          <svg class="nav-link__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <circle cx="12" cy="12" r="5" />
+            <circle cx="12" cy="12" r="1.5" fill="currentColor" />
+          </svg>
+          <span>My Goals</span>
+        </a>
+
+        <a href="history.html" class="nav-link">
+          <svg class="nav-link__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 11l3 3L22 4" />
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+          </svg>
+          <span>Study History</span>
+        </a>
+
+        <a href="add-session.html" class="nav-link">
+          <svg class="nav-link__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <line x1="12" y1="8" x2="12" y2="16" />
+            <line x1="8" y1="12" x2="16" y2="12" />
+          </svg>
+          <span>Add Session</span>
+        </a>
+      </nav>
+
+      <div class="sidebar__divider" role="separator"></div>
+
+      <div class="sidebar__footer">
+        <div class="sidebar-alert-row">
+          <a href="alerts.html" class="nav-link">
+            <svg class="nav-link__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+              <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+            </svg>
+            <span>Smart Alerts</span>
+          </a>
+          <button
+            type="button"
+            class="toggle-switch toggle-switch--sidebar"
+            role="switch"
+            aria-checked="true"
+            aria-label="Toggle Smart Alerts"
+            data-alert-toggle
+          >
+            <span class="toggle-switch__thumb"></span>
+          </button>
+        </div>
+
+        <a href="settings.html" class="nav-link">
+          <svg class="nav-link__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.4 1.09H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
+          </svg>
+          <span>Settings</span>
+        </a>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="page-header">
+        <div class="page-header__title-group">
+          <div class="greeting-row">
+            <h1 class="page-header__title" id="greetingHeading">Good Morning, Student</h1>
+            <button
+              type="button"
+              class="greeting-edit-btn"
+              id="editStudentNameBtn"
+              aria-expanded="false"
+              aria-controls="greetingNameEditor"
+              title="Edit student name"
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 20h9" />
+                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+              </svg>
+              <span>Edit Name</span>
+            </button>
+          </div>
+          <p class="page-header__subtitle">Ready to make progress today?</p>
+          <form class="greeting-name-editor" id="greetingNameEditor" hidden novalidate>
+            <label for="inlineStudentNameInput" class="sr-only">Preferred student name</label>
+            <input
+              type="text"
+              id="inlineStudentNameInput"
+              class="input-pill greeting-name-editor__input"
+              maxlength="60"
+              placeholder="Enter your name"
+              required
+            >
+            <button type="submit" class="btn btn-gold btn-sm" id="saveInlineNameBtn">Save</button>
+            <button type="button" class="btn btn-dark btn-sm" id="cancelInlineNameBtn">Cancel</button>
+          </form>
+          <div class="feedback-banner feedback-banner--error" id="inlineNameError" hidden role="alert"></div>
+        </div>
+
+        <div class="page-header__actions">
+          <div class="date-pill" aria-label="Current date">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="3" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+            <span id="todayDateText">Tuesday, Dec 15, 2026</span>
+          </div>
+          <a href="add-session.html" class="btn btn-bronze">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+            <span>Add Session</span>
+          </a>
+        </div>
+      </header>
+
+      <section class="stat-grid" aria-label="Study Statistics Summary">
+        <article class="stat-card">
+          <span class="stat-card__label">Total Study Hours</span>
+          <strong class="stat-card__value" id="statWeeklyHours">0 hrs</strong>
+          <span class="stat-card__meta">Last 7 days</span>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-card__label">Weekly Goal</span>
+          <strong class="stat-card__value" id="statWeeklyGoal">14 hrs</strong>
+          <span class="stat-card__meta" id="statWeeklyGoalMeta">0% completed</span>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-card__label">Today's Study Time</span>
+          <strong class="stat-card__value" id="statTodayMinutes">0 mins</strong>
+          <span class="stat-card__meta" id="statTodayGoalMeta">Daily target: 120 mins</span>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-card__label">Study Sessions Count</span>
+          <strong class="stat-card__value" id="statSessionsCount">0</strong>
+          <span class="stat-card__meta">Logged this week</span>
+        </article>
+      </section>
+
+      <section class="progress-grid" aria-label="Goal Progress">
+        <article class="goal-strip">
+          <div class="goal-strip__header">
+            <span class="goal-strip__ratio" id="weeklyRatioText">0 / 14 hrs</span>
+            <span class="goal-strip__title-group">
+              <span class="goal-strip__title">Weekly Goal</span>
+              <button type="button" class="goal-strip__edit-btn" id="toggleWeeklyGoalEditBtn" aria-expanded="false" aria-controls="weeklyGoalEditor">Edit</button>
+            </span>
+            <span class="goal-strip__remaining" id="weeklyRemainingText">14 hrs left</span>
+          </div>
+          <div class="progress-track" id="weeklyProgressTrack" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Weekly goal progress">
+            <div class="progress-fill" id="weeklyProgressFill" style="width: 0%;"></div>
+          </div>
+          <form class="goal-strip__editor" id="weeklyGoalEditor" hidden novalidate>
+            <label for="weeklyGoalInput" class="sr-only">Weekly goal in hours</label>
+            <div class="goal-strip__input-wrap">
+              <input type="number" id="weeklyGoalInput" class="goal-strip__input" min="0.5" max="168" step="0.5" required>
+              <span class="goal-strip__unit">hrs / week</span>
+            </div>
+            <button type="submit" class="btn btn-gold btn-sm" id="saveWeeklyGoalBtn">Save</button>
+            <button type="button" class="btn btn-dark btn-sm" id="cancelWeeklyGoalBtn">Cancel</button>
+          </form>
+        </article>
+
+        <article class="goal-strip">
+          <div class="goal-strip__header">
+            <span class="goal-strip__ratio" id="dailyRatioText">0 / 120 mins</span>
+            <span class="goal-strip__title-group">
+              <span class="goal-strip__title">Daily Goal</span>
+              <button type="button" class="goal-strip__edit-btn" id="toggleDailyGoalEditBtn" aria-expanded="false" aria-controls="dailyGoalEditor">Edit</button>
+            </span>
+            <span class="goal-strip__remaining" id="dailyRemainingText">120 mins left</span>
+          </div>
+          <div class="progress-track" id="dailyProgressTrack" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Daily goal progress">
+            <div class="progress-fill" id="dailyProgressFill" style="width: 0%;"></div>
+          </div>
+          <form class="goal-strip__editor" id="dailyGoalEditor" hidden novalidate>
+            <label for="dailyGoalInput" class="sr-only">Daily goal in minutes</label>
+            <div class="goal-strip__input-wrap">
+              <input type="number" id="dailyGoalInput" class="goal-strip__input" min="1" max="1440" step="5" required>
+              <span class="goal-strip__unit">mins / day</span>
+            </div>
+            <button type="submit" class="btn btn-gold btn-sm" id="saveDailyGoalBtn">Save</button>
+            <button type="button" class="btn btn-dark btn-sm" id="cancelDailyGoalBtn">Cancel</button>
+          </form>
+        </article>
+      </section>
+
+      <div class="feedback-banner" id="goalsFeedback" hidden role="status" aria-live="polite"></div>
+
+      <div class="dashboard-grid">
+        <div class="dashboard-left-col">
+          <section class="card" aria-labelledby="subjectChartTitle">
+            <div class="card__header">
+              <div>
+                <h2 class="card__title" id="subjectChartTitle">Subject-wise Study Time</h2>
+                <p class="card__subtitle">Breakdown over the last 7 days</p>
+              </div>
+              <span class="badge badge--gold" id="chartTotalBadge">0 hrs total</span>
+            </div>
+
+            <div class="chart-list" id="subjectChartList"></div>
+          </section>
+
+          <section class="weakest-card weakest-card--empty" id="weakestSubjectCard" aria-labelledby="weakestSubjectHeading">
+            <div class="weakest-card__main">
+              <div class="weakest-card__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                  <line x1="12" y1="9" x2="12" y2="13" />
+                  <line x1="12" y1="17" x2="12.01" y2="17" />
+                </svg>
+              </div>
+              <div>
+                <div class="weakest-card__eyebrow" id="weakestSubjectEyebrow">Weakest Subject</div>
+                <h2 class="weakest-card__title" id="weakestSubjectHeading">Not enough confidence data yet</h2>
+                <p class="weakest-card__meta" id="weakestSubjectMeta">Record study sessions with a 1–5 confidence rating to identify which subject needs the most revision.</p>
+              </div>
+            </div>
+            <a href="add-session.html" class="btn btn-gold btn-sm" id="weakestSubjectCta">Add Session</a>
+          </section>
+        </div>
+
+        <section class="card timer-card" aria-labelledby="studyTimerTitle">
+          <div class="card__header" style="margin-bottom: 0;">
+            <div>
+              <h2 class="card__title" id="studyTimerTitle">Study Stopwatch</h2>
+              <p class="card__subtitle">Track elapsed session time</p>
+            </div>
+            <span class="badge badge--gold" id="timerBadge">Idle</span>
+          </div>
+
+          <div class="timer-coach-pill" id="timerCoachBanner" hidden></div>
+
+          <div class="timer-stage">
+            <div class="stopwatch-dial" id="stopwatchDial">
+              <div class="stopwatch-dial__screen" id="stopwatchDisplay" aria-live="off">00:00:00</div>
+              <span class="stopwatch-dial__status" id="stopwatchStatus">Ready</span>
+            </div>
+
+            <div class="timer-controls">
+              <label class="form-label" for="dashboardSubjectSelect" style="margin-bottom: -4px; font-size: 0.78rem; color: var(--text-secondary);">Session Subject</label>
+              <select id="dashboardSubjectSelect" class="select-dark" data-subject-select="true">
+                <option value="Mathematics">Mathematics</option>
+                <option value="Science">Science</option>
+                <option value="English">English</option>
+                <option value="Social Science">Social Science</option>
+                <option value="Computer Science">Computer Science</option>
+                <option value="Other">Other</option>
+              </select>
+
+              <button type="button" class="btn btn-bronze" id="timerStartBtn">Start</button>
+              <div class="timer-btn-row">
+                <button type="button" class="btn btn-stop-ref" id="timerStopBtn" disabled>Stop</button>
+                <button type="button" class="btn btn-dark" id="timerResetBtn" disabled>Reset</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="feedback-banner feedback-banner--success" id="subjectGoalReachedBanner" hidden role="status" aria-live="polite"></div>
+          <div class="feedback-banner" id="timerFeedback" hidden role="status" aria-live="polite"></div>
+        </section>
+      </div>
+
+      <section class="card subject-goals-card" id="subjectGoalsSection" aria-labelledby="subjectGoalsTitle">
+        <div class="card__header">
+          <div>
+            <h2 class="card__title" id="subjectGoalsTitle">Subject Daily Goals</h2>
+            <p class="card__subtitle">Track timer-tracked daily targets per subject alongside your 14 hr weekly &amp; 120 min daily targets</p>
+          </div>
+          <span class="badge badge--gold" id="subjectGoalsCountBadge">0 Targets</span>
+        </div>
+
+        <form class="subject-goal-form" id="subjectGoalForm" novalidate>
+          <div class="subject-goal-form__field">
+            <label for="subjectGoalSelect" class="form-label">Subject</label>
+            <select id="subjectGoalSelect" class="select-dark" data-subject-select="true">
+              <option value="Mathematics">Mathematics</option>
+              <option value="Science">Science</option>
+              <option value="English">English</option>
+              <option value="Social Science">Social Science</option>
+              <option value="Computer Science">Computer Science</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="subject-goal-form__field subject-goal-form__field--mins">
+            <label for="subjectGoalMinutesInput" class="form-label">Daily Target (Minutes)</label>
+            <input type="number" id="subjectGoalMinutesInput" class="input-dark" min="1" max="1440" step="1" placeholder="e.g. 60" required>
+          </div>
+          <button type="submit" class="btn btn-gold btn-sm subject-goal-form__submit" id="saveSubjectGoalBtn">Set Subject Goal</button>
+        </form>
+
+        <div class="feedback-banner" id="subjectGoalsFeedback" hidden role="status" aria-live="polite"></div>
+
+        <div class="subject-goals-list" id="subjectGoalsList"></div>
+
+        <div class="upcoming-empty" id="subjectGoalsEmpty" hidden>
+          <div>
+            <strong class="upcoming-empty__title">No Subject-Specific Goals Set</strong>
+            <p class="upcoming-empty__desc">Pick a subject and enter daily target minutes above (for example, Mathematics: 60 mins) to track progress automatically.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card upcoming-card" id="upcomingExamSection" aria-labelledby="upcomingExamTitle">
+        <div class="card__header">
+          <div>
+            <h2 class="card__title" id="upcomingExamTitle">Upcoming Exam</h2>
+            <p class="card__subtitle">Automatic countdown from exam dates saved with your subjects</p>
+          </div>
+          <span class="badge badge--gold" id="upcomingExamCountBadge">0 Upcoming</span>
+        </div>
+
+        <div class="feedback-banner" id="upcomingExamFeedback" hidden role="status" aria-live="polite"></div>
+
+        <div class="upcoming-conflicts" id="upcomingExamConflicts" hidden></div>
+
+        <div class="upcoming-list" id="upcomingExamsList"></div>
+
+        <div class="upcoming-empty" id="upcomingExamEmpty" hidden>
+          <div>
+            <strong class="upcoming-empty__title">No Upcoming Exams Scheduled</strong>
+            <p class="upcoming-empty__desc">Add an optional Exam Date when logging a study session to see automatic day countdowns here.</p>
+          </div>
+          <a href="add-session.html" class="btn btn-gold btn-sm">Add Exam Date</a>
+        </div>
+      </section>
+
+      <section class="card dashboard-alerts-card" id="dashboardAlertsSection" hidden aria-labelledby="dashboardAlertsTitle">
+        <div class="card__header">
+          <div>
+            <h2 class="card__title" id="dashboardAlertsTitle">Smart Alerts</h2>
+            <p class="card__subtitle">Dynamic reminders based on your study gaps, goals, and activity</p>
+          </div>
+          <div class="dashboard-alerts-card__actions">
+            <span class="badge badge--gold" id="dashboardAlertsCountBadge">0 Alerts</span>
+            <a href="alerts.html" class="btn btn-outline btn-sm">Manage Alerts</a>
+          </div>
+        </div>
+
+        <div class="alerts-list" id="dashboardAlertsList"></div>
+
+        <div class="upcoming-empty" id="dashboardAlertsAllClear" hidden>
+          <div>
+            <strong class="upcoming-empty__title">You're All Caught Up!</strong>
+            <p class="upcoming-empty__desc">No pending subject gaps or goal shortfalls right now.</p>
+          </div>
+          <a href="alerts.html" class="btn btn-gold btn-sm">Open Smart Alerts</a>
+        </div>
+      </section>
+
+      <p class="preview-note">
+        Your study sessions, goals, and preferences are saved locally in this browser.
+      </p>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="timerConfidenceModal" hidden role="dialog" aria-modal="true" aria-labelledby="timerConfidenceTitle">
+    <div class="modal">
+      <div class="modal__header">
+        <h2 class="modal__title" id="timerConfidenceTitle">Rate Your Confidence</h2>
+        <button type="button" class="modal__close" id="closeTimerConfidenceBtn" aria-label="Keep timer paused without saving">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal__body">
+        <div class="timer-save-summary" id="timerSaveSummary"></div>
+        <div style="margin-top: 14px;">
+          <span class="form-label" id="timerConfidenceLabel">How confident did you feel? (1 to 5)</span>
+          <div class="confidence-selector" role="radiogroup" aria-labelledby="timerConfidenceLabel">
+            <button type="button" class="confidence-option" role="radio" aria-checked="false" data-timer-confidence="1">
+              <span class="confidence-option__num">1</span>
+              <span class="confidence-option__text">Hard</span>
+            </button>
+            <button type="button" class="confidence-option" role="radio" aria-checked="false" data-timer-confidence="2">
+              <span class="confidence-option__num">2</span>
+              <span class="confidence-option__text">Low</span>
+            </button>
+            <button type="button" class="confidence-option" role="radio" aria-checked="false" data-timer-confidence="3">
+              <span class="confidence-option__num">3</span>
+              <span class="confidence-option__text">Fair</span>
+            </button>
+            <button type="button" class="confidence-option" role="radio" aria-checked="false" data-timer-confidence="4">
+              <span class="confidence-option__num">4</span>
+              <span class="confidence-option__text">Good</span>
+            </button>
+            <button type="button" class="confidence-option" role="radio" aria-checked="false" data-timer-confidence="5">
+              <span class="confidence-option__num">5</span>
+              <span class="confidence-option__text">Strong</span>
+            </button>
+          </div>
+          <input type="hidden" id="timerConfidenceInput" value="">
+        </div>
+        <div class="feedback-banner feedback-banner--error" id="timerConfidenceError" hidden style="margin-top: 12px;"></div>
+      </div>
+      <div class="modal__actions">
+        <button type="button" class="btn btn-outline" id="cancelTimerConfidenceBtn">Keep Paused</button>
+        <button type="button" class="btn btn-gold" id="confirmTimerSaveBtn">Save Session</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="studyCoachModal" hidden role="dialog" aria-modal="true" aria-labelledby="coachTitle">
+    <div class="modal">
+      <div class="modal__header">
+        <div>
+          <div class="weakest-card__eyebrow" id="coachEyebrow">Study Coach</div>
+          <h2 class="modal__title" id="coachTitle">Recommendation</h2>
+        </div>
+        <button type="button" class="modal__close" id="closeCoachBtn" data-close-modal aria-label="Close coach dialog">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal__body">
+        <p class="coach-message" id="coachMessage"></p>
+      </div>
+      <div class="modal__actions" id="coachActions">
+        <button type="button" class="btn btn-outline" id="coachDeclineBtn">No, Finish</button>
+        <button type="button" class="btn btn-gold" id="coachAcceptBtn">Yes, Study 10 More Minutes</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="storage.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>

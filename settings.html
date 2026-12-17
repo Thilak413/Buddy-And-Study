@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — Buddy &amp; Study</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+  <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header class="mobile-topbar">
+      <div class="mobile-topbar__left">
+        <button
+          type="button"
+          class="mobile-topbar__menu-btn"
+          id="mobileMenuBtn"
+          aria-label="Open navigation menu"
+          aria-controls="appSidebar"
+          aria-expanded="false"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+        <a href="index.html" class="mobile-topbar__brand">
+          <span class="mobile-topbar__logo-frame">
+            <img src="Logo.png" alt="Buddy and Study" class="mobile-topbar__logo">
+          </span>
+          <span class="mobile-topbar__title">Settings</span>
+        </a>
+      </div>
+      <a href="index.html" class="btn btn-dark btn-sm">My Goals</a>
+    </header>
+
+    <aside class="sidebar" id="appSidebar" aria-label="Primary Navigation">
+      <div class="sidebar__header">
+        <button type="button" class="sidebar__close" id="sidebarCloseBtn" aria-label="Close navigation menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+        <div class="logo-frame-wrap">
+          <div class="logo-frame">
+            <div class="logo-frame__ring">
+              <div class="logo-frame__inner">
+                <img src="Logo.png" alt="Buddy and Study Logo" class="sidebar__logo">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="sidebar__brand">Buddy &amp; Study</div>
+        <span class="sidebar__tagline">Student Study Planner</span>
+      </div>
+
+      <nav class="sidebar__nav">
+        <a href="index.html" class="nav-link">
+          <svg class="nav-link__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <circle cx="12" cy="12" r="5" />
+            <circle cx="12" cy="12" r="1.5" fill="currentColor" />
+          </svg>
+          <span>My Goals</span>
+        </a>
+
+        <a href="history.html" class="nav-link">
+          <svg class="nav-link__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 11l3 3L22 4" />
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+          </svg>
+          <span>Study History</span>
+        </a>
+
+        <a href="add-session.html" class="nav-link">
+          <svg class="nav-link__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <line x1="12" y1="8" x2="12" y2="16" />
+            <line x1="8" y1="12" x2="16" y2="12" />
+          </svg>
+          <span>Add Session</span>
+        </a>
+      </nav>
+
+      <div class="sidebar__divider" role="separator"></div>
+
+      <div class="sidebar__footer">
+        <div class="sidebar-alert-row">
+          <a href="alerts.html" class="nav-link">
+            <svg class="nav-link__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+              <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+            </svg>
+            <span>Smart Alerts</span>
+          </a>
+          <button
+            type="button"
+            class="toggle-switch toggle-switch--sidebar"
+            role="switch"
+            aria-checked="true"
+            aria-label="Toggle Smart Alerts"
+            data-alert-toggle
+          >
+            <span class="toggle-switch__thumb"></span>
+          </button>
+        </div>
+
+        <a href="settings.html" class="nav-link is-active" aria-current="page">
+          <svg class="nav-link__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.4 1.09H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
+          </svg>
+          <span>Settings</span>
+        </a>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section class="panel-deep settings-panel" aria-labelledby="settingsHeading">
+        <header class="settings-panel__header">
+          <h1 class="settings-panel__title" id="settingsHeading">Settings</h1>
+          <p class="settings-panel__subtitle">Customize your name, smart reminders, and local study data.</p>
+        </header>
+
+        <div class="feedback-banner" id="settingsFeedback" hidden role="status" aria-live="polite"></div>
+
+        <div class="settings-list">
+          <div class="setting-row">
+            <div class="setting-row__info">
+              <span class="setting-row__label">Smart Alerts</span>
+              <span class="setting-row__desc">Enable subject revision nudges and goal progress reminders.</span>
+            </div>
+            <div class="setting-row__control">
+              <button
+                type="button"
+                class="toggle-switch toggle-switch--lg"
+                role="switch"
+                aria-checked="true"
+                aria-label="Toggle Smart Alerts"
+                data-alert-toggle
+              >
+                <span class="toggle-switch__thumb"></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-row__info">
+              <label for="studentNameInput" class="setting-row__label">Student Name</label>
+              <span class="setting-row__desc">Displayed in your dashboard greeting.</span>
+            </div>
+            <div class="setting-row__control">
+              <input
+                type="text"
+                id="studentNameInput"
+                class="input-pill setting-name-input"
+                value="Student"
+                placeholder="Enter your name"
+              >
+              <button type="button" class="btn btn-gold btn-sm" id="saveProfileBtn">Save</button>
+            </div>
+          </div>
+
+          <div class="setting-row setting-row--stack">
+            <div class="setting-row__info">
+              <label for="customSubjectSettingsInput" class="setting-row__label">Custom Subjects</label>
+              <span class="setting-row__desc">Add custom subjects (defaults stay preserved). Removing a custom subject keeps all saved study history intact.</span>
+            </div>
+            <div class="setting-row__control setting-subjects-controls">
+              <div class="custom-subject-panel__row" style="width: 100%;">
+                <input type="text" id="customSubjectSettingsInput" class="input-dark" maxlength="50" placeholder="Add a custom subject (e.g. Biology)">
+                <button type="button" class="btn btn-gold btn-sm" id="addCustomSubjectSettingsBtn">Add Subject</button>
+              </div>
+              <div class="custom-subjects-chips" id="customSubjectsSettingsList"></div>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-row__info">
+              <span class="setting-row__label">Export Data</span>
+              <span class="setting-row__desc">Save a JSON backup inside a <strong>Buddy &amp; Study Backup</strong> folder (select your folder where supported, or download cleanly to your Downloads folder as fallback).</span>
+            </div>
+            <div class="setting-row__control">
+              <button type="button" class="export-btn" id="exportDataBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 16.2A4.5 4.5 0 0 0 17.5 8h-1.8A7 7 0 1 0 4 14.9" />
+                  <path d="M12 12v9" />
+                  <path d="m8 17 4 4 4-4" />
+                </svg>
+                <span>Export Backup</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-row__info">
+              <span class="setting-row__label">Import Data</span>
+              <span class="setting-row__desc">Select a previously exported Buddy &amp; Study backup (.json) to merge study sessions or restore settings safely.</span>
+            </div>
+            <div class="setting-row__control">
+              <input type="file" id="importFileInput" accept=".json,application/json" hidden>
+              <button type="button" class="export-btn" id="importDataBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 16.2A4.5 4.5 0 0 0 17.5 8h-1.8A7 7 0 1 0 4 14.9" />
+                  <path d="M12 21v-9" />
+                  <path d="m8 16 4-4 4 4" />
+                </svg>
+                <span>Import Backup</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="privacy-card" aria-label="Privacy and data information">
+          <div class="privacy-card__icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+          </div>
+          <div>
+            <h2 class="privacy-card__title">Local-First Privacy</h2>
+            <p class="privacy-card__text">
+              Buddy &amp; Study keeps your study history and personal goals privately in your own browser without requiring an account or cloud upload.
+            </p>
+          </div>
+        </aside>
+
+        <div class="danger-zone">
+          <div>
+            <h2 class="danger-zone__title">Delete All Data</h2>
+            <p class="danger-zone__desc">Permanently remove all recorded study sessions, targets, and preferences.</p>
+          </div>
+          <button type="button" class="btn btn-danger" data-open-modal="deleteAllModal">
+            Delete All Data
+          </button>
+        </div>
+      </section>
+
+      <p class="preview-note">
+        Settings and backups use browser localStorage. Clearing browser site data will also remove saved entries.
+      </p>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="importConfirmModal" hidden role="dialog" aria-modal="true" aria-labelledby="importModalTitle">
+    <div class="modal modal--wide">
+      <div class="modal__header">
+        <h2 class="modal__title" id="importModalTitle">Confirm Backup Import</h2>
+        <button type="button" class="modal__close" data-close-modal aria-label="Close modal">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal__body">
+        <p id="importModalIntro">Review what will be imported from your backup file:</p>
+        <div class="import-summary-list" id="importSummaryList"></div>
+        <div class="import-modes-guide" aria-label="Import Options Explained">
+          <div class="import-mode-card import-mode-card--safe">
+            <strong>Merge (Recommended Default)</strong>
+            <ul>
+              <li>Adds new study sessions from the backup file.</li>
+              <li>Skips duplicate sessions already saved.</li>
+              <li>Preserves your current profile name, goals, and Smart Alerts setting.</li>
+            </ul>
+          </div>
+          <div class="import-mode-card import-mode-card--danger">
+            <strong>Replace (Overwrites Current Data)</strong>
+            <ul>
+              <li>Replaces all existing study sessions, profile name, goals, and settings with the backup file.</li>
+              <li>Requires explicit confirmation below before overwriting anything.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="import-conflict-box" id="importConflictBox" hidden>
+          <strong>Existing Data &amp; Conflicts Detected:</strong>
+          <ul id="importConflictList"></ul>
+        </div>
+        <label class="import-replace-confirm" id="importReplaceConfirmRow" hidden>
+          <input type="checkbox" id="confirmImportReplaceCheck">
+          <span>I understand Replace will permanently overwrite my current sessions, profile, goals, and settings with this backup.</span>
+        </label>
+      </div>
+      <div class="modal__actions">
+        <button type="button" class="btn btn-outline" data-close-modal>Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmImportReplaceBtn" hidden disabled>Replace Existing Data</button>
+        <button type="button" class="btn btn-gold" id="confirmImportMergeBtn">Merge &amp; Keep Existing</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="deleteAllModal" hidden role="dialog" aria-modal="true" aria-labelledby="deleteAllTitle">
+    <div class="modal">
+      <div class="modal__header">
+        <h2 class="modal__title" id="deleteAllTitle" style="color: #fca5a5;">Confirm Delete All Data</h2>
+        <button type="button" class="modal__close" data-close-modal aria-label="Close modal">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal__body">
+        <p>This destructive action cannot be undone. It will permanently clear:</p>
+        <ul class="danger-list">
+          <li>All saved study history sessions</li>
+          <li>Custom weekly and daily goal targets</li>
+          <li>Your saved student name and alert preferences</li>
+        </ul>
+      </div>
+      <div class="modal__actions">
+        <button type="button" class="btn btn-outline" data-close-modal>Cancel</button>
+        <button type="button" class="btn btn-danger-solid" id="confirmDeleteAllBtn">Delete All Data</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="storage.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>

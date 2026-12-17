@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Alerts — Buddy &amp; Study</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="alerts.css">
+</head>
+<body>
+  <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header class="mobile-topbar">
+      <div class="mobile-topbar__left">
+        <button
+          type="button"
+          class="mobile-topbar__menu-btn"
+          id="mobileMenuBtn"
+          aria-label="Open navigation menu"
+          aria-controls="appSidebar"
+          aria-expanded="false"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+        <a href="index.html" class="mobile-topbar__brand">
+          <span class="mobile-topbar__logo-frame">
+            <img src="Logo.png" alt="Buddy and Study" class="mobile-topbar__logo">
+          </span>
+          <span class="mobile-topbar__title">Smart Alerts</span>
+        </a>
+      </div>
+      <a href="add-session.html" class="btn btn-bronze btn-sm">+ Add Session</a>
+    </header>
+
+    <aside class="sidebar" id="appSidebar" aria-label="Primary Navigation">
+      <div class="sidebar__header">
+        <button type="button" class="sidebar__close" id="sidebarCloseBtn" aria-label="Close navigation menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+        <div class="logo-frame-wrap">
+          <div class="logo-frame">
+            <div class="logo-frame__ring">
+              <div class="logo-frame__inner">
+                <img src="Logo.png" alt="Buddy and Study Logo" class="sidebar__logo">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="sidebar__brand">Buddy &amp; Study</div>
+        <span class="sidebar__tagline">Student Study Planner</span>
+      </div>
+
+      <nav class="sidebar__nav">
+        <a href="index.html" class="nav-link">
+          <svg class="nav-link__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <circle cx="12" cy="12" r="5" />
+            <circle cx="12" cy="12" r="1.5" fill="currentColor" />
+          </svg>
+          <span>My Goals</span>
+        </a>
+
+        <a href="history.html" class="nav-link">
+          <svg class="nav-link__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 11l3 3L22 4" />
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+          </svg>
+          <span>Study History</span>
+        </a>
+
+        <a href="add-session.html" class="nav-link">
+          <svg class="nav-link__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <line x1="12" y1="8" x2="12" y2="16" />
+            <line x1="8" y1="12" x2="16" y2="12" />
+          </svg>
+          <span>Add Session</span>
+        </a>
+      </nav>
+
+      <div class="sidebar__divider" role="separator"></div>
+
+      <div class="sidebar__footer">
+        <div class="sidebar-alert-row is-active">
+          <a href="alerts.html" class="nav-link" aria-current="page">
+            <svg class="nav-link__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+              <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+            </svg>
+            <span>Smart Alerts</span>
+          </a>
+          <button
+            type="button"
+            class="toggle-switch toggle-switch--sidebar"
+            role="switch"
+            aria-checked="true"
+            aria-label="Toggle Smart Alerts"
+            data-alert-toggle
+          >
+            <span class="toggle-switch__thumb"></span>
+          </button>
+        </div>
+
+        <a href="settings.html" class="nav-link">
+          <svg class="nav-link__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.4 1.09H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
+          </svg>
+          <span>Settings</span>
+        </a>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="page-header">
+        <div class="page-header__title-group">
+          <h1 class="page-header__title">Smart Alerts</h1>
+          <p class="page-header__subtitle">Actionable study reminders based on subject gaps and weekly or daily goals.</p>
+        </div>
+        <div class="page-header__actions">
+          <button type="button" class="btn btn-outline btn-sm" id="toggleEmptyPreviewBtn">
+            Preview Empty State
+          </button>
+        </div>
+      </header>
+
+      <section class="master-alert-bar" aria-label="Master Smart Alerts setting">
+        <div class="master-alert-bar__info">
+          <div class="master-alert-bar__icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+              <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+            </svg>
+          </div>
+          <div>
+            <h2 class="master-alert-bar__title">Smart Study Reminders</h2>
+            <p class="master-alert-bar__desc">Turn reminders ON or OFF across your dashboard and alerts feed.</p>
+          </div>
+        </div>
+
+        <div class="master-alert-bar__controls">
+          <span class="status-label" id="masterAlertStatusLabel">ON</span>
+          <button
+            type="button"
+            class="toggle-switch toggle-switch--lg"
+            role="switch"
+            aria-checked="true"
+            aria-label="Master Smart Alerts Toggle"
+            data-alert-toggle
+          >
+            <span class="toggle-switch__thumb"></span>
+          </button>
+        </div>
+      </section>
+
+      <section class="alerts-list" id="alertsListContainer" aria-label="Active Reminders"></section>
+
+      <section class="alerts-empty" id="alertsEmptyState" hidden aria-live="polite">
+        <img src="empty-alerts.svg" alt="" class="alerts-empty__img">
+        <h2 class="alerts-empty__title" id="emptyStateTitle">No Smart Alerts Right Now</h2>
+        <p class="alerts-empty__desc" id="emptyStateDesc">
+          You're all caught up! When a subject needs revision or you're behind on your daily or weekly goal, reminders will appear here.
+        </p>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;">
+          <a href="index.html" class="btn btn-dark btn-sm">Back to My Goals</a>
+          <button type="button" class="btn btn-gold btn-sm" id="restoreAlertsPreviewBtn">Show Active Alerts</button>
+        </div>
+      </section>
+
+      <p class="preview-note">
+        Smart Alerts are updated dynamically from your saved study sessions and goals in localStorage.
+      </p>
+    </main>
+  </div>
+
+  <script src="storage.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>
