@@ -301,56 +301,7 @@
   const restoreAlertsPreviewBtn = document.getElementById("restoreAlertsPreviewBtn");
 
   const ALERT_POPUP_DISMISSED_KEY = "buddyStudy_dismissedAlertPopupSig";
-  const SUBJECT_GOAL_NOTIFIED_KEY = "buddyStudy_notifiedSubjectGoals";
   let forceEmptyPreview = false;
-
-  function getSavedNotifiedSubjectGoalSet() {
-    try {
-      const raw = window.sessionStorage.getItem(SUBJECT_GOAL_NOTIFIED_KEY);
-      const parsed = raw ? JSON.parse(raw) : [];
-      return new Set(Array.isArray(parsed) ? parsed : []);
-    } catch {
-      return new Set();
-    }
-  }
-
-  function saveNotifiedSubjectGoalSet(setObj) {
-    try {
-      window.sessionStorage.setItem(SUBJECT_GOAL_NOTIFIED_KEY, JSON.stringify(Array.from(setObj)));
-    } catch {
-      // Ignore storage restriction
-    }
-  }
-
-  function hasSavedSubjectGoalNotified(key) {
-    return getSavedNotifiedSubjectGoalSet().has(key);
-  }
-
-  function markSavedSubjectGoalNotified(key) {
-    const s = getSavedNotifiedSubjectGoalSet();
-    s.add(key);
-    saveNotifiedSubjectGoalSet(s);
-  }
-
-  function pruneNotifiedSubjectGoalKeys(items) {
-    const todayISO = Storage.getTodayISO();
-    const completedKeys = new Set(
-      (items || [])
-        .filter((it) => it.isCompleted)
-        .map((it) => `${todayISO}|${it.subject}|${it.targetMinutes}`)
-    );
-    const current = getSavedNotifiedSubjectGoalSet();
-    let changed = false;
-    current.forEach((k) => {
-      if (!completedKeys.has(k)) {
-        current.delete(k);
-        changed = true;
-      }
-    });
-    if (changed) {
-      saveNotifiedSubjectGoalSet(current);
-    }
-  }
   let smartAlertPopupModal = null;
   let smartAlertPopupList = null;
   let smartAlertPopupCount = null;
@@ -359,17 +310,16 @@
   function buildSmartAlertsData() {
     const stats = Storage.getSummaryStats();
     const sessions = Storage.getSessions();
+    const todayISO = Storage.getTodayISO();
     const alerts = [];
 
-    // 1. Subject Inactivity & Unstudied Subjects
+    // Track most recent session up to today so future-dated entries do not hide past study gaps
     const latestBySubject = {};
     sessions.forEach((sess) => {
-      if (!latestBySubject[sess.subject] || sess.date > latestBySubject[sess.subject].date) {
+      if (sess.date <= todayISO && (!latestBySubject[sess.subject] || sess.date > latestBySubject[sess.subject].date)) {
         latestBySubject[sess.subject] = sess;
       }
     });
-
-    const todayISO = Storage.getTodayISO();
 
     Object.keys(latestBySubject).forEach((subject) => {
       const lastSess = latestBySubject[subject];
@@ -788,6 +738,10 @@
 
     renderDashboardAlertsSection(alertsEnabled);
     syncSmartAlertPopupData();
+    if (!alertsEnabled) {
+      const reachedBanner = document.getElementById("subjectGoalReachedBanner");
+      hideBanner(reachedBanner);
+    }
   }
 
   alertToggles.forEach((btn) => {
@@ -1007,7 +961,7 @@
   function renderSubjectDailyGoals() {
     const section = document.getElementById("subjectGoalsSection");
     const data = Storage.getSubjectDailyStats();
-    pruneNotifiedSubjectGoalKeys(data.items);
+    Storage.pruneSubjectGoalNotifiedKeys(data.items);
     if (!section) return;
 
     const listEl = document.getElementById("subjectGoalsList");
@@ -1466,6 +1420,7 @@
 
     function checkSubjectGoalLiveThreshold(elapsedMs) {
       if (timerState !== "running" || !activeSubject) return;
+      if (!Storage.getSettings().smartAlerts) return;
       const subjectGoals = Storage.getSubjectGoals();
       const targetMinutes = subjectGoals[activeSubject];
       if (!targetMinutes || targetMinutes <= 0) return;
@@ -1477,7 +1432,7 @@
 
       if (priorTimerMinutes < targetMinutes && liveTimerMinutes >= targetMinutes) {
         const key = `${todayISO}|${activeSubject}|${targetMinutes}`;
-        if (!notifiedSubjectGoalKeys.has(key) && !hasSavedSubjectGoalNotified(key)) {
+        if (!notifiedSubjectGoalKeys.has(key) && !Storage.hasSubjectGoalNotified(key)) {
           notifiedSubjectGoalKeys.add(key);
           showBanner(
             subjectGoalReachedBanner,
@@ -1790,6 +1745,8 @@
           const durationSeconds = Math.max(1, Math.round(actualElapsedMs / 1000));
           const durationMinutes = Math.max(0.001, Math.round((actualElapsedMs / 60000) * 1000) / 1000);
           const topicNote = isCoachRevisionSession ? "Additional 10-min revision session" : "";
+          const beforeTimerStats = Storage.getSubjectDailyStats();
+          const priorTimerMinutes = beforeTimerStats.timerCompletedBySubject[subjectToSave] || 0;
 
           const result = Storage.addSession({
             subject: subjectToSave,
@@ -1820,15 +1777,27 @@
           refreshAllViews();
 
           const updatedSubjectStats = Storage.getSubjectDailyStats().items.find((it) => it.subject === subjectToSave);
-          if (updatedSubjectStats && updatedSubjectStats.isCompleted && goalNotifKey) {
-            if (!wasNotifiedDuringRun && !hasSavedSubjectGoalNotified(goalNotifKey)) {
+          const crossedTargetOnSave = Boolean(
+            updatedSubjectStats &&
+            updatedSubjectStats.isCompleted &&
+            goalNotifKey &&
+            priorTimerMinutes < updatedSubjectStats.targetMinutes
+          );
+          if (crossedTargetOnSave) {
+            if (
+              Storage.getSettings().smartAlerts &&
+              !wasNotifiedDuringRun &&
+              !Storage.hasSubjectGoalNotified(goalNotifKey)
+            ) {
               showBanner(
                 subjectGoalReachedBanner,
                 `Subject target completed! You reached today's ${formatMinutesValue(updatedSubjectStats.targetMinutes)}-minute timer target for ${subjectToSave}.`,
                 "success"
               );
+            } else if (!Storage.getSettings().smartAlerts) {
+              hideBanner(subjectGoalReachedBanner);
             }
-            markSavedSubjectGoalNotified(goalNotifKey);
+            Storage.markSubjectGoalNotified(goalNotifKey);
           } else {
             hideBanner(subjectGoalReachedBanner);
           }
@@ -1858,14 +1827,23 @@
 
     // Restore unsaved in-progress stopwatch checkpoint if user navigated across pages
     const checkpoint = Storage.getActiveTimerState();
-    if (checkpoint && (checkpoint.timerState === "running" || checkpoint.timerState === "paused")) {
+    const validPausedCheckpoint =
+      checkpoint &&
+      checkpoint.timerState === "paused" &&
+      Number(checkpoint.accumulatedMs) >= 1000;
+    const validRunningCheckpoint =
+      checkpoint &&
+      checkpoint.timerState === "running" &&
+      Number(checkpoint.segmentStartMs) > 0;
+
+    if (validRunningCheckpoint || validPausedCheckpoint) {
       timerState = checkpoint.timerState;
       accumulatedMs = Math.max(0, Number(checkpoint.accumulatedMs) || 0);
       segmentStartMs = Math.max(0, Number(checkpoint.segmentStartMs) || 0);
       activeSubject = checkpoint.activeSubject || (dashboardSubjectSelect ? dashboardSubjectSelect.value : "Other");
       isCoachRevisionSession = Boolean(checkpoint.isCoachRevisionSession);
       coachTargetMs = Math.max(0, Number(checkpoint.coachTargetMs) || 0);
-      if (timerState === "running" && segmentStartMs > 0) {
+      if (validRunningCheckpoint) {
         applyRunningTimerUI();
       } else {
         timerState = "paused";
@@ -2930,7 +2908,6 @@
     confirmDeleteAllBtn.addEventListener("click", () => {
       Storage.clearAllData();
       clearDismissedPopupSignature();
-      saveNotifiedSubjectGoalSet(new Set());
       refreshAllViews();
       closeAllModals();
       showBanner(
@@ -2945,7 +2922,7 @@
      8. Automatic Cross-Page / Live Refresh Listeners
      ------------------------------------------------------------------------ */
   function refreshAllViews() {
-    pruneNotifiedSubjectGoalKeys(Storage.getSubjectDailyStats().items);
+    Storage.pruneSubjectGoalNotifiedKeys(Storage.getSubjectDailyStats().items);
     populateSubjectControls();
     renderAlertState();
     renderDashboard();

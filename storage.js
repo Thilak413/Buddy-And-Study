@@ -10,6 +10,7 @@
     SETTINGS: "buddyStudy_settings",
     SUBJECTS: "buddyStudy_subjects",
     SUBJECT_GOALS: "buddyStudy_subjectGoals",
+    SUBJECT_GOAL_NOTIFIED: "buddyStudy_subjectGoalNotified",
     ACTIVE_TIMER: "buddyStudy_activeTimer"
   };
 
@@ -307,7 +308,8 @@
       sess.date,
       String(sess.durationMinutes),
       sess.confidence === null || sess.confidence === undefined ? "" : String(sess.confidence),
-      sess.examDate || ""
+      sess.examDate || "",
+      normalizeSessionSource(sess.source)
     ].join("|");
   }
 
@@ -453,9 +455,20 @@
     if (parsed === null || parsed > 1440) {
       return { ok: false, error: "Subject daily target must be a positive number of minutes (up to 1440)." };
     }
+
+    const prevStats = getSubjectDailyStats();
+    const prevItem = prevStats.items.find((it) => it.subject === subj);
     const current = getSubjectGoals();
     current[subj] = parsed;
     writeJSON(STORAGE_KEYS.SUBJECT_GOALS, current);
+
+    if (prevItem && prevItem.isCompleted && prevItem.completedMinutesExact >= parsed) {
+      const todayISO = getTodayISO();
+      if (hasSubjectGoalNotified(`${todayISO}|${subj}|${prevItem.targetMinutes}`)) {
+        markSubjectGoalNotified(`${todayISO}|${subj}|${parsed}`);
+      }
+    }
+
     return { ok: true, subject: subj, targetMinutes: parsed, subjectGoals: current };
   }
 
@@ -468,6 +481,39 @@
     delete current[subj];
     writeJSON(STORAGE_KEYS.SUBJECT_GOALS, current);
     return true;
+  }
+
+  function getSubjectGoalNotifiedKeys() {
+    const raw = readJSON(STORAGE_KEYS.SUBJECT_GOAL_NOTIFIED, []);
+    if (!Array.isArray(raw)) return [];
+    return raw.filter((item) => typeof item === "string" && item.trim() !== "");
+  }
+
+  function hasSubjectGoalNotified(key) {
+    return Boolean(key && getSubjectGoalNotifiedKeys().includes(key));
+  }
+
+  function markSubjectGoalNotified(key) {
+    if (!key) return;
+    const keys = getSubjectGoalNotifiedKeys();
+    if (!keys.includes(key)) {
+      keys.push(key);
+      writeJSON(STORAGE_KEYS.SUBJECT_GOAL_NOTIFIED, keys);
+    }
+  }
+
+  function pruneSubjectGoalNotifiedKeys(items) {
+    const todayISO = getTodayISO();
+    const completedKeys = new Set(
+      (items || [])
+        .filter((it) => it.isCompleted)
+        .map((it) => `${todayISO}|${it.subject}|${it.targetMinutes}`)
+    );
+    const current = getSubjectGoalNotifiedKeys();
+    const next = current.filter((key) => completedKeys.has(key));
+    if (next.length !== current.length) {
+      writeJSON(STORAGE_KEYS.SUBJECT_GOAL_NOTIFIED, next);
+    }
   }
 
   function getSubjectDailyStats() {
@@ -793,6 +839,9 @@
     });
 
     sessions.forEach((sess) => {
+      if (sess.source !== "timer") {
+        return; // Dashboard study hours, weekly/daily goals, and session counts track timer sessions only
+      }
       if (sess.date === todayISO) {
         todayMinutesExact += sess.durationMinutes;
       }
@@ -1393,6 +1442,7 @@
       global.localStorage.removeItem(STORAGE_KEYS.SETTINGS);
       global.localStorage.removeItem(STORAGE_KEYS.SUBJECTS);
       global.localStorage.removeItem(STORAGE_KEYS.SUBJECT_GOALS);
+      global.localStorage.removeItem(STORAGE_KEYS.SUBJECT_GOAL_NOTIFIED);
       global.localStorage.removeItem(STORAGE_KEYS.ACTIVE_TIMER);
     } catch (error) {
       // Ignore storage removal errors cleanly
@@ -1431,6 +1481,10 @@
     saveSubjectGoal: saveSubjectGoal,
     removeSubjectGoal: removeSubjectGoal,
     getSubjectDailyStats: getSubjectDailyStats,
+    getSubjectGoalNotifiedKeys: getSubjectGoalNotifiedKeys,
+    hasSubjectGoalNotified: hasSubjectGoalNotified,
+    markSubjectGoalNotified: markSubjectGoalNotified,
+    pruneSubjectGoalNotifiedKeys: pruneSubjectGoalNotifiedKeys,
     getActiveTimerState: getActiveTimerState,
     saveActiveTimerState: saveActiveTimerState,
     clearActiveTimerState: clearActiveTimerState,
